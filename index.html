@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hollow Hour">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<title>THE HOLLOW HOUR — Archive 00</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+:root{--ink:#e8e3dc;--muted:#aaa0a0;--night:#0b0d13;--panel:#151821;--wine:#874b56;--line:#554b52;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--night);color:var(--ink);font-family:var(--sans)}body{min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#29232b,#10121a 48%,#090a0f)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #d59a9a;outline-offset:3px}
+#app{min-height:100svh;padding:18px;display:grid;place-items:center}.frame{width:min(1120px,100%);min-height:min(780px,calc(100svh - 36px));display:flex;flex-direction:column;position:relative;overflow:hidden;background:#11141c;border:1px solid #5a4e54;box-shadow:0 35px 110px #000b}
+.topbar,.status{height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0e1118ed;border-bottom:1px solid #ffffff12;font:10px var(--mono);letter-spacing:.16em;color:#aaa1a0;z-index:4}.topbar .brand{color:#c47b80}.clock{color:#d1c3b7}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}.hidden{display:none!important}.kicker,.footer-note{font:10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#c1a9a3}
+.title{align-items:center;justify-content:center;text-align:center;padding:35px 18px;isolation:isolate;min-height:680px}
+.title-bg,.scene-bg{position:absolute;inset:0;overflow:hidden;z-index:-2;background:linear-gradient(180deg,#27303c,#171a24 55%,#0c0e15)}
+.title-bg:before{content:"";position:absolute;left:8%;right:8%;top:0;height:48%;border:9px solid #252a35;background:linear-gradient(90deg,transparent 49%,#30333e 49.5% 50.5%,transparent 51%),linear-gradient(0deg,transparent 49%,#30333e 49.5% 50.5%,transparent 51%),linear-gradient(130deg,#384252,#202b3a 65%,#503d45);box-shadow:0 0 55px #9a9db522}
+.title-bg:after,.rain{content:"";position:absolute;inset:-20%;opacity:.19;background:repeating-linear-gradient(105deg,transparent 0 24px,#b8c8d522 25px,transparent 26px 46px);animation:rain 1.2s linear infinite;pointer-events:none}
+@keyframes rain{to{transform:translate(-22px,30px)}}
+.desk{position:absolute;bottom:12%;width:28%;height:12%;background:linear-gradient(#4b4244,#25252d);border-top:5px solid #71605b;box-shadow:0 20px 20px #0008}.desk:after{content:"";position:absolute;left:12%;right:12%;top:100%;height:55px;border-left:5px solid #26252c;border-right:5px solid #26252c}.d1{left:8%}.d2{right:7%;bottom:20%;transform:scale(.8)}
+.title-content{position:relative;z-index:2;max-width:650px;width:100%;padding:25px 18px;background:#10131b42;backdrop-filter:blur(2px)}
+.title h1{font:500 clamp(54px,10vw,112px)/.84 var(--serif);letter-spacing:.035em;margin:25px 0 18px;text-shadow:0 8px 35px #000}.title h1 span{display:block;font-size:.75em;letter-spacing:.16em;margin-top:12px}
+.tagline{font:italic 14px var(--serif);letter-spacing:.16em;color:#d5b5ad;margin-bottom:27px}
+.door{width:72px;height:104px;margin:0 auto 26px;border:1px solid #82716d;background:linear-gradient(90deg,#151821 0 77%,#87515a 78%,#251a22 84%);position:relative;box-shadow:0 0 50px #bd68702b}.door:before{content:"00";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.2em;color:#e2a1a0}.door:after{content:"";position:absolute;right:10px;top:51px;width:4px;height:4px;border-radius:50%;background:#d9c19c;box-shadow:0 0 12px #e8cda5}
+.menu{display:grid;gap:9px;width:min(270px,100%);margin:auto}.menu-btn,.action{border:1px solid #65565b;background:#1b1b23dc;padding:13px 16px;text-transform:uppercase;font:10px var(--mono);letter-spacing:.2em;transition:.2s}.menu-btn:hover,.action:hover{background:#443039;border-color:#b17a7d;transform:translateY(-1px)}.menu-btn.primary{background:#75434b;border-color:#b17478;color:#fff1e8}.footer-note{margin-top:24px;color:#999098;font-size:9px}
+.story{background:#0b0d13;min-height:620px}.stage{position:relative;flex:1;min-height:370px;overflow:hidden;isolation:isolate;background:#161923}
+.environment{position:absolute;inset:0;z-index:-2;overflow:hidden;transition:filter .8s}.environment.corridor{background:linear-gradient(180deg,#222631,#11141d)}.environment.corridor:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11131b 0 9%,transparent 9% 91%,#11131b 91%),linear-gradient(180deg,transparent 0 64%,#090b11 65%),repeating-linear-gradient(90deg,transparent 0 18%,#34333c 18.2% 18.6%,transparent 19% 37%)}.environment.corridor:after{content:"";position:absolute;left:12%;right:12%;top:12%;height:45%;border:2px solid #66606a44;background:repeating-linear-gradient(90deg,transparent 0 24%,#6a606522 24.5% 25%,transparent 25.5% 49%)}
+.environment.room00{background:radial-gradient(ellipse at 52% 48%,#66424a,#27202a 34%,#0c0e15 78%)}.environment.room00:before{content:"";position:absolute;left:39%;top:8%;width:22%;height:82%;border:4px solid #8b7773;background:linear-gradient(90deg,#151821 0 77%,#9c5b62 78%,#201820 85%);box-shadow:0 0 70px #c66b7133}.environment.room00:after{content:"00";position:absolute;top:4%;left:50%;transform:translateX(-50%);font:15px var(--mono);letter-spacing:.3em;color:#e1a3a0;text-shadow:0 0 16px #d66d75}
+.environment.archive{background:linear-gradient(180deg,#2b242b,#13151c 72%)}.environment.archive:before{content:"";position:absolute;inset:8% 9% 12%;background:repeating-linear-gradient(0deg,#28252c 0 7px,#6c5350 8px 10px,#28252c 11px 35px);border:10px solid #28232a;box-shadow:inset 0 0 45px #000}
+.environment.stairwell{background:linear-gradient(140deg,#33303a,#151720 68%)}.environment.stairwell:before{content:"";position:absolute;left:15%;right:10%;bottom:12%;height:65%;background:repeating-linear-gradient(0deg,#36323b 0 12px,#12151d 13px 24px);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.environment.classroom{background:linear-gradient(180deg,#252b37,#20222b 48%,#12151e)}.environment.classroom:before{content:"";position:absolute;left:8%;right:8%;top:0;height:54%;border:8px solid #252a35;background:linear-gradient(90deg,transparent 49%,#30333e 49.5% 50.5%,transparent 51%),linear-gradient(0deg,transparent 49%,#30333e 49.5% 50.5%,transparent 51%),linear-gradient(130deg,#384252,#202b3a 65%,#503d45)}
+.scene-label{position:absolute;left:22px;top:19px;font:9px var(--mono);letter-spacing:.2em;color:#c5b2aa;text-shadow:0 2px 8px #000}.vignette{position:absolute;inset:0;background:linear-gradient(0deg,#090b12d9,transparent 27%,transparent 72%,#080a10a8),linear-gradient(90deg,#080a1090,transparent 20%,transparent 80%,#080a1090);pointer-events:none}
+.sprite{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:min(390px,62vw);height:94%;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 14px 24px #0009);animation:appear .45s ease-out}.sprite svg{height:100%;max-width:100%;overflow:visible}.sprite.left{left:28%;transform:translateX(-50%) scale(.92)}.sprite.right{left:72%;transform:translateX(-50%) scale(.92)}@keyframes appear{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.dialogue{position:relative;padding:0 22px 16px;background:linear-gradient(180deg,#10131b,#0d1017);z-index:2}.card{position:relative;margin-top:-45px;padding:20px 23px 15px;background:linear-gradient(135deg,#191d27f5,#11141cf5);border:1px solid #71616a;box-shadow:0 15px 38px #0009;backdrop-filter:blur(10px)}.card:before{content:"";position:absolute;top:-1px;left:22px;width:70px;height:2px;background:#b8787b}
+.speaker{font:10px var(--mono);letter-spacing:.22em;color:#d28b8d;margin-bottom:10px}.line{font:clamp(17px,2.1vw,22px)/1.55 var(--serif);min-height:66px;white-space:pre-wrap;color:#e7e0d9}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px}.group{display:flex;gap:7px;flex-wrap:wrap}.action{font-size:9px;padding:8px 11px;letter-spacing:.12em;background:#252832}.action.active{border-color:#bd8586;color:#e4b9b5}
+.choices{display:grid;gap:8px;margin:12px 0 0}.choice{padding:13px 16px;text-align:left;background:#201d26;border:1px solid #69535a;font:16px var(--serif);color:#e9ded8;transition:.2s}.choice:before{content:"— ";color:#bd7c80}.choice:hover{background:#3a2931;border-color:#b57b7d;transform:translateX(3px)}
+.status{height:34px;border-top:1px solid #ffffff14;border-bottom:0;color:#8e8990;font-size:9px}
+.cinematic{position:absolute;inset:0;z-index:10;background:#080910f2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;animation:fade .6s}.cinematic:before{content:"";position:absolute;inset:0;opacity:.6;background:radial-gradient(ellipse at 50% 55%,#74434d66,transparent 48%),linear-gradient(180deg,#090b12,#25202a 50%,#080a10)}.cinema-content{position:relative;max-width:650px}.chapter{font:10px var(--mono);letter-spacing:.3em;color:#c68b8b}.cinematic h2{font:clamp(36px,7vw,72px)/1.05 var(--serif);font-weight:400;margin:20px 0}.cinematic p{font:italic 18px/1.6 var(--serif);color:#c8b9b2}.cinematic button{margin-top:25px}@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-wrap{position:absolute;inset:0;z-index:20;background:#05060bef;display:grid;place-items:center;padding:18px}.modal{width:min(430px,100%);padding:25px;background:#191c25;border:1px solid #77616a;box-shadow:0 25px 80px #000}.modal h2{font:34px var(--serif);font-weight:400;margin:0 0 8px}.modal p{font-size:13px;line-height:1.65;color:#b9b0ad}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.toast{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:15;padding:9px 14px;background:#2c252d;border:1px solid #80646a;font:9px var(--mono);letter-spacing:.13em;color:#e6d9d0}
+@media(max-width:650px){#app{padding:0}.frame{min-height:100svh;border:0}.topbar{padding:0 13px}.title{min-height:100svh;padding:25px 15px}.title h1{font-size:clamp(52px,15vw,82px)}.stage{min-height:300px;flex:1}.sprite{width:min(300px,78vw);height:92%}.sprite.left{left:30%}.sprite.right{left:70%}.dialogue{padding:0 10px 10px}.card{margin-top:-32px;padding:16px 15px 13px}.line{min-height:75px}.scene-label{left:13px;top:13px;font-size:8px}.story{min-height:calc(100svh - 76px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head>
+<body><div id="app"><main class="frame">
+<header class="topbar"><span class="brand">JUJUTSU HIGH // ARCHIVE 00</span><span class="clock">23:59</span></header>
+<section id="title" class="screen title">
+ <div class="title-bg"><div class="desk d1"></div><div class="desk d2"></div><div class="rain"></div></div>
+ <div class="title-content"><div class="kicker">A PSYCHOLOGICAL MYSTERY VISUAL NOVEL</div><h1>THE HOLLOW<span>HOUR</span></h1><div class="tagline">SOME ROOMS SHOULD STAY EMPTY</div><div class="door"></div>
+ <div class="menu"><button class="menu-btn primary" id="begin">Begin</button><button class="menu-btn" id="continue">Continue</button><button class="menu-btn" id="settings">Settings</button></div><div class="footer-note">CHAPTER 01 · ROOM 00</div></div>
+</section>
+<section id="story" class="screen story hidden">
+ <div class="stage"><div id="environment" class="environment corridor"></div><div class="rain"></div><div class="vignette"></div><div class="scene-label" id="sceneLabel">CHAPTER 01 / ROOM 00</div><div id="sprite" class="sprite hidden"></div></div>
+ <div class="dialogue"><div class="card"><div class="speaker" id="speaker"></div><div class="line" id="line"></div>
+ <div class="controls"><div class="group"><button class="action" id="auto">AUTO: OFF</button><button class="action" id="skip">SKIP</button></div><div class="group"><button class="action" id="save">SAVE</button><button class="action" id="menu">MENU</button><button class="action active" id="next">NEXT ›</button></div></div></div><div id="choices" class="choices hidden"></div></div>
+ <footer class="status"><span id="sceneNum">CHAPTER 01</span><span id="saveState">NOT SAVED</span></footer>
+</section>
+<div id="cinematic" class="cinematic hidden"><div class="cinema-content"><div class="chapter">ARCHIVE 00 // MEMORY FRAGMENT</div><h2 id="cinemaTitle">THE ROOM THAT WASN'T THERE</h2><p id="cinemaText"></p><button class="menu-btn primary" id="cinemaContinue">Continue</button></div></div>
+<div id="modalWrap" class="modal-wrap hidden"><div class="modal"><h2 id="modalTitle">Pause</h2><p id="modalText"></p><div class="modal-actions" id="modalActions"></div></div></div><div id="toast" class="toast hidden"></div>
+</main></div>
+<script>
+const scenes=[
+['NARRATION',"The corridor outside the old classrooms is silent. Not peaceful. Silent in the way a room becomes silent when somebody has just stopped speaking.",null,'corridor'],
+['YUJI',"You're still here? I thought everyone went home ages ago.",'Yuji','corridor','soft'],
+['NARRATION',"Yuji Itadori stands beneath the flickering light, holding two vending-machine drinks. He offers you one as if this were an ordinary evening.",null,'corridor'],
+['YOU',"I was looking for the old archive. I think I've taken a wrong turn.",null,'corridor'],
+['YUJI',"The archive? That's weird. There isn't an archive down here. Just storage rooms.",'Yuji','corridor','uneasy'],
+['NARRATION',"At the end of the corridor, a door sits between two windows. Its brass plaque reads 00. You are certain it wasn't there yesterday.",null,'room00',null,{title:'A DOOR WITH NO HISTORY',text:'At the end of the corridor, a door waits beneath a number nobody remembers.'}],
+['MEGUMI',"Don't open it.",'Megumi','room00','guarded'],
+['NARRATION',"Megumi Fushiguro appears at Yuji's shoulder. His expression is controlled, but his eyes keep returning to the door.",null,'room00'],
+['YOU',"Why? What's in there?",null,'room00'],
+['MEGUMI',"Nothing. That's the problem.",'Megumi','room00','serious'],
+['GOJO',"Well. That's new.",'Gojo','room00','neutral',{title:'THE TEACHER',text:'For once, Gojo Satoru has nothing amusing to say.'}],
+['NARRATION',"Gojo Satoru is suddenly beside you. His usual lightness has vanished. He takes the register without touching the ink.",null,'room00'],
+['YOU',"What is Room 00?",null,'room00'],
+['GOJO',"A classroom that shouldn't exist. And, until tonight, one that nobody remembered.",'Gojo','room00','grave'],
+['NANAMI',"There is a name missing from the school records. Not crossed out. Not erased. Missing, as though it was never written.",'Nanami','archive','tired'],
+['NARRATION',"A sheet of paper slides from beneath the door. Every line is blank except for one name, written in fresh black ink. Your own.",null,'archive',null,{title:'THE REGISTER',text:'One name has appeared in a book that was supposed to be empty.'}],
+['SUKUNA',"You took your time.",'Sukuna','room00','smirk'],
+['NARRATION',"From the stairwell comes the sound of slow footsteps. A stranger leans against the railing, watching the door.",null,'stairwell'],
+['TOJI',"If you're all finished staring at a door, maybe someone should ask what it wants.",'Toji','stairwell','cool'],
+['GOJO',"Everyone, step back. We find out why it knows your name—or we lose the last person who can tell us what happened.",'Gojo','room00','grave',{title:'23:59',text:'The handle turns. Somewhere beyond the door, a desk scrapes across the floor.'}],
+['NARRATION',"The brass handle turns by itself. Somewhere beyond the door, a desk scrapes across the floor.",null,'room00']
+];
+const palette={
+ Yuji:['#d88978','#d6aa91','#343c50','#d8d0c7','#392b2d','yuji'],
+ Megumi:['#171a25','#d2ad9a','#252b38','#161923','#283a42','megumi'],
+ Gojo:['#e5e3df','#d8b7a2','#242936','#151923','#80a9c4','gojo'],
+ Nanami:['#c3a16c','#d2b29b','#9b8a72','#e1d7c7','#55504b','nanami'],
+ Sukuna:['#a75c65','#c99e87','#30252d','#211a22','#7d343d','sukuna'],
+ Toji:['#24262a','#c99f87','#30343b','#1b2029','#3d4a46','toji']
+};
+function makeSprite(name,expr='neutral'){
+ const [hair,skin,coat,shirt,eyes,style]=palette[name]||palette.Yuji;
+ const hairPath={yuji:'M91 116Q72 67 103 46L94 26 121 39 133 14 149 39 174 20 174 47Q202 68 183 119L169 91 153 102 142 81 127 104 113 88Z',megumi:'M91 117Q72 68 101 47L88 18 118 37 126 8 145 36 165 9 168 39 193 24 181 64Q201 91 181 119L167 91 151 103 137 84 119 102 108 88Z',gojo:'M88 115Q68 62 102 42L91 18 119 35 127 5 144 31 163 7 167 36 194 21 183 64Q203 91 181 119L165 88 151 102 137 82 120 101 107 86Z',nanami:'M91 112Q76 72 100 45Q128 23 171 39L190 65 178 86 174 53Q139 45 108 62L105 104Z',sukuna:'M90 116Q72 64 103 43L94 22 122 36 136 12 149 37 174 19 181 51Q201 82 181 117L166 91 150 104 137 82 121 102 108 88Z',toji:'M91 115Q75 65 103 43Q135 22 171 40L185 65 174 84 168 52Q134 43 105 61L107 105Z'}[style];
+ const eyesSvg=expr==='closed'?'<path d="M113 116q8 6 16 0m22 0q8 6 16 0" stroke="#382c2c" stroke-width="3" fill="none"/>':expr==='angry'?'<path d="M111 110l19 6m21 0 19-6" stroke="#382c2c" stroke-width="4" fill="none"/>':'<ellipse cx="121" cy="116" rx="4" ry="5" fill="'+eyes+'"/><ellipse cx="159" cy="116" rx="4" ry="5" fill="'+eyes+'"/><circle cx="122" cy="114" r="1.3" fill="#fff"/><circle cx="160" cy="114" r="1.3" fill="#fff"/>';
+ const mouth=expr==='smirk'?'<path d="M130 145Q143 151 153 141" stroke="#865e59" stroke-width="2.5" fill="none"/>':expr==='sad'?'<path d="M131 148Q142 139 153 148" stroke="#865e59" stroke-width="2.5" fill="none"/>':'<path d="M133 145Q142 148 151 145" stroke="#865e59" stroke-width="2" fill="none"/>';
+ const blind=name==='Gojo'?'<path d="M103 105Q140 95 177 105L176 126Q140 132 104 125Z" fill="#151923" stroke="#414b5b" stroke-width="2"/>':'';
+ const marks=name==='Sukuna'?'<path d="M158 89l12 10-10 9m5 24 12 6m-67-8-8 8" stroke="#6e303b" stroke-width="3" fill="none"/>':'';
+ return `<svg viewBox="0 0 280 440" role="img" aria-label="${name} illustrated sprite"><defs><linearGradient id="coat${name}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${coat}"/><stop offset="1" stop-color="#11151e"/></linearGradient><linearGradient id="skin${name}" x1="0" x2="1"><stop stop-color="${skin}"/><stop offset="1" stop-color="#a77f72"/></linearGradient></defs><ellipse cx="140" cy="424" rx="91" ry="10" fill="#000" opacity=".35"/><path d="M77 438Q77 340 91 293Q104 259 140 254Q176 259 189 293Q203 340 203 438Z" fill="url(#coat${name})" stroke="#11141b" stroke-width="3"/><path d="M119 258L140 302 161 258 153 245 127 245Z" fill="${shirt}" opacity=".92"/><path d="M126 221L126 265Q140 280 154 265L154 220Z" fill="url(#skin${name})"/><path d="M99 91Q101 55 140 51Q179 55 181 91L177 157Q171 194 140 204Q109 194 103 157Z" fill="url(#skin${name})" stroke="#865f58" stroke-width="1.5"/><path d="M108 98Q120 84 132 94M148 94Q163 84 174 98" stroke="#5a4140" stroke-width="3" fill="none" opacity=".8"/>${eyesSvg}${blind}${mouth}${marks}<path d="M105 159Q140 175 175 159" stroke="#9a6c65" fill="none" opacity=".45"/><path d="${hairPath}" fill="${hair}" stroke="#11141b" stroke-width="3" stroke-linejoin="round"/>${name==='Nanami'?'<path d="M104 77Q142 53 181 77" stroke="#e0c18b" stroke-width="5" fill="none"/>':''}<path d="M93 304L69 438M187 304L211 438" stroke="#a58c8b" stroke-width="2" opacity=".5"/><path d="M127 278L140 300 153 278" stroke="#a58c8b" stroke-width="2" fill="none" opacity=".65"/></svg>`;
+}
+let i=0,typing=false,auto=false,timer=null,autoTimer=null,full='';
+const $=id=>document.getElementById(id);
+function toTitle(){clearTimeout(timer);clearTimeout(autoTimer);$('title').classList.remove('hidden');$('story').classList.add('hidden');$('cinematic').classList.add('hidden')}
+function begin(){i=0;$('title').classList.add('hidden');$('story').classList.remove('hidden');$('saveState').textContent='NEW STORY';draw()}
+function cinematic(data){$('cinemaTitle').textContent=data.title;$('cinemaText').textContent=data.text;$('cinematic').classList.remove('hidden')}
+function draw(){
+ clearTimeout(timer);clearTimeout(autoTimer);const s=scenes[i];$('speaker').textContent=s[0];$('line').textContent='';$('choices').classList.add('hidden');$('choices').innerHTML='';$('sceneNum').textContent='CHAPTER 01 · SCENE '+String(i+1).padStart(2,'0');$('sceneLabel').textContent='CHAPTER 01 / '+(s[3]==='room00'?'ROOM 00':s[3].toUpperCase());$('environment').className='environment '+s[3];
+ const sprite=$('sprite');if(s[2]){sprite.className='sprite '+(s[2]==='Toji'?'right':s[2]==='Nanami'?'right':'');sprite.innerHTML=makeSprite(s[2],s[4]||'neutral')}else{sprite.className='sprite hidden';sprite.innerHTML=''}
+ full=s[1];typing=true;let n=0;function type(){if(n<full.length){$('line').textContent+=full[n++];timer=setTimeout(type,19)}else{typing=false;if(auto)autoTimer=setTimeout(next,1650)}}type();if(s[5])cinematic(s[5]);
+}
+function reveal(){clearTimeout(timer);$('line').textContent=full;typing=false}
+function next(){if(!$('cinematic').classList.contains('hidden'))return;if(typing){reveal();return}if(i<scenes.length-1){i++;draw()}else endings()}
+function endings(){
+ $('speaker').textContent='THE DOOR IS OPEN';$('line').textContent='Three choices. None of them feel like the right one.';$('sprite').classList.add('hidden');$('choices').classList.remove('hidden');$('choices').innerHTML='';
+ [['Leave the register and walk away.','THE EMPTY DESK','You leave the register on the floor and walk away. By morning, nobody remembers Room 00. But an extra chair waits at the back of your next class.'],['Step towards Room 00.','OUT OF RANGE','You step towards the door. The lights go out. When they return, the corridor is empty—and your reflection is missing from the glass.'],['Tell Gojo the register was blank.','THE WHITE LIE','You tell Gojo the register was blank. He studies you for a long moment, then smiles. The door disappears. The name remains.']].forEach(([label,name,desc])=>{let b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=()=>ending(name,desc);$('choices').appendChild(b)});
+}
+function ending(name,desc){$('speaker').textContent='ENDING · '+name;$('line').textContent=desc;$('choices').innerHTML='';let b=document.createElement('button');b.className='choice';b.textContent='Return to title';b.onclick=()=>{localStorage.removeItem('hollowSave');toTitle()};$('choices').appendChild(b);localStorage.setItem('hollowEnding',name);$('saveState').textContent='ENDING UNLOCKED'}
+function save(){localStorage.setItem('hollowSave',JSON.stringify({i,version:2}));$('saveState').textContent='SAVED ON THIS DEVICE';toast('PROGRESS SAVED')}
+function load(){try{let d=JSON.parse(localStorage.getItem('hollowSave'));if(!d)return false;i=Math.max(0,Math.min(scenes.length-1,Number(d.i??d.index)||0));$('title').classList.add('hidden');$('story').classList.remove('hidden');$('saveState').textContent='SAVE LOADED';draw();return true}catch(e){return false}}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),1800)}
+function modal(t,m,acts){$('modalTitle').textContent=t;$('modalText').textContent=m;$('modalActions').innerHTML='';acts.forEach(([label,fn,primary])=>{let b=document.createElement('button');b.className='menu-btn'+(primary?' primary':'');b.textContent=label;b.onclick=()=>{$('modalWrap').classList.add('hidden');fn()};$('modalActions').appendChild(b)});$('modalWrap').classList.remove('hidden')}
+$('begin').onclick=begin;$('continue').onclick=()=>{if(!load())modal('No saved story','There is no saved progress on this device yet. Begin a new story to create one.',[['Close',()=>{},true]])};$('settings').onclick=()=>modal('Settings','Progress is stored on this device. Atmospheric effects and text animation are enabled.',[['Close',()=>{},true]]);
+$('next').onclick=next;$('save').onclick=save;$('menu').onclick=()=>modal('Pause','Your current scene will remain here while paused.',[['Save',save],['Title',toTitle],['Resume',()=>{},true]]);
+$('auto').onclick=()=>{auto=!auto;$('auto').textContent='AUTO: '+(auto?'ON':'OFF');$('auto').classList.toggle('active',auto);if(auto&&!typing)autoTimer=setTimeout(next,1650);else clearTimeout(autoTimer)};
+$('skip').onclick=()=>{if(!$('cinematic').classList.contains('hidden')){$('cinematic').classList.add('hidden');return}if(typing)reveal();else{i=scenes.length-1;draw();reveal();next()}};
+$('cinemaContinue').onclick=()=>$('cinematic').classList.add('hidden');
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&$('modalWrap').classList.contains('hidden')&&!$('story').classList.contains('hidden')&&$('choices').classList.contains('hidden')){e.preventDefault();next()}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
